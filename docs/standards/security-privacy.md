@@ -26,6 +26,17 @@ Use the risks and Statements of Applicability to select the checks for the softw
 | PII processing and lifecycle | Inventory processing purposes, PII categories, recipients, locations, transfers, and retention. Document the lawful basis and transfer safeguards where required. Apply minimization, deletion, and applicable notices, choices, and individual rights. Where acting as a processor, follow documented controller instructions and account for authorized subprocessors and support obligations. | A reviewed data-flow record, a privacy impact assessment when applicable, a rights-request exercise, and a deletion test that covers downstream copies and restore behavior. |
 | Incident response and recovery | Assign incident and privacy breach responsibilities, notification paths, and recovery objectives. Exercise containment and recovery, and review outcomes. | A security or privacy incident exercise and a restore result measured against recovery objectives. |
 
+## Secure implementation practices
+
+Identify where untrusted data crosses a trust boundary and where a downstream system could interpret it as a query, markup, code, command, or instruction. Validate input at the boundary, use APIs that preserve the distinction between data and instructions, and enforce access where the operation runs.
+
+- **SQL and data queries.** Bind values with parameterized queries or framework APIs that parameterize them. Select dynamic identifiers or sort options from an explicit set of supported values. [OWASP SQL injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- **HTML and browser content.** Render untrusted values as text with framework escaping or context-appropriate output encoding. Restrict dynamic links to the URL schemes the feature supports. If the feature accepts rich HTML, sanitize it with a maintained sanitizer before rendering. [OWASP cross-site scripting prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+- **Command and code execution.** Prefer library APIs for the needed operation. When an external process is required, use a direct process API with a fixed or allowlisted executable, separately validated arguments, and least privilege. Keep untrusted input out of shell expressions, template source, and runtime code evaluation. [OWASP OS command injection defense](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html)
+- **Model and agent integrations.** Treat retrieved documents, webpages, and tool results as untrusted data. Keep them separate from privileged instructions. Enforce tool permissions, argument validation, and data access outside the model according to the user's authorized scope. [OWASP prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+
+During review and testing, verify that affected boundaries preserve untrusted content as data or reject it, and that unauthorized actions and disclosures are blocked. Use synthetic inputs and check externally observable outcomes. [Testing standard](testing.md)
+
 ## Review changes and releases
 
 - At design and change review, identify affected controls and risks. Update evidence when a change affects access, data handling, suppliers, deployment, or the ability to detect and recover from incidents.

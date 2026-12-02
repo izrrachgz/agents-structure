@@ -15,11 +15,14 @@ Keep environment-specific thresholds and release steps in the deployment contrac
 - Preserve user changes and keep each patch focused on the requested outcome.
 - Prefer the repository's existing tools and conventions. Do not add a production dependency without explaining why it is needed.
 - Run the narrowest meaningful validation after a change, then expand validation when the risk justifies it.
+- For repeatable tasks such as deployments, benchmarks, and API collection runs, follow the [reusable commands standard](docs/standards/code-style.md#reusable-task-commands).
 - Report changed files, validation performed, and any unresolved risks.
 
 ## Standards routing
 
 - For implementation work, read `docs/standards/code-style.md`.
+- For feature design, technology choices, algorithms, data structures,
+  concurrency, resource lifetimes, or cancellation, read `docs/standards/design-performance.md`.
 - For changes to durable state, production dependencies or service health, read `docs/standards/operational-readiness.md`.
 - For test changes or behavior fixes, read `docs/standards/testing.md`.
 - For changes to a consumer contract (HTTP, events, files, commands, datasets, or shared libraries), read `docs/standards/api-conventions.md`.
@@ -27,6 +30,7 @@ Keep environment-specific thresholds and release steps in the deployment contrac
 ## Security and operations
 
 - Projects adopting this scaffold must implement and verify the security and privacy controls applicable to their software under ISO/IEC 27001:2022 and ISO/IEC 27701:2025. Follow the [adoption standard](docs/standards/security-privacy.md) to establish scope, retain evidence, and resolve gaps.
+- When handling untrusted input, rendering external content, running executables, or integrating model tools, follow the [secure implementation practices](docs/standards/security-privacy.md#secure-implementation-practices).
 - Never commit credentials, access tokens, private keys, or populated local environment files.
 - Treat production changes, destructive data operations, releases, and deployments as approval-gated actions.
 - Do not weaken security checks merely to make validation pass.
@@ -43,6 +47,13 @@ Use UB Mode as the primary workflow for writing or changing code, including
 defect fixes and refactors. Read `.agents/skills/ub-mode/SKILL.md` before
 implementation and follow it wherever another implementation workflow overlaps.
 Keep commits, pushes, and worktree cleanup within the authorized scope.
+
+Before implementing a feature, enhancement, or bug fix, share a brief plan
+divided into phases with the checks for each phase. Skip the upfront plan only
+when the requester explicitly asks to start implementation immediately.
+Verify existing behavior as each phase lands. If a regression cannot be avoided
+within scope, tell the requester as soon as it is identified and include the
+affected behavior and verification in the final report.
 
 - `$ub-mode` for implementation, test-first development, and refactoring.
 - `$fix-issue` for reproducing and diagnosing a defect. Use it alongside UB Mode when a fix needs additional diagnosis.
