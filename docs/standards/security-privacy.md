@@ -37,6 +37,11 @@ Identify where untrusted data crosses a trust boundary and where a downstream sy
 
 During review and testing, verify that affected boundaries preserve untrusted content as data or reject it, and that unauthorized actions and disclosures are blocked. Use synthetic inputs and check externally observable outcomes. [Testing standard](testing.md)
 
+## Protect log data and audit records
+
+- Define which fields each event may emit and retain. Omit credentials, API keys, session tokens, cookies, and payment credentials. Avoid raw payloads, headers, and query parameters. Treat internal identifiers, IP addresses, and business values as potentially sensitive. Include them only when the documented purpose and data classification permit it. Apply any required redaction before emission and verify the emitted records. Encode or sanitize untrusted field values for the output format so they cannot alter the structure of a log record. [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- Define the required audit and security events, authorized readers, retention, integrity protections, and delivery and failure-handling requirements. Capture these events under that policy, including relevant authentication or authorization failures. Keep required records outside routine diagnostic sampling and severity filters. [Logging and diagnostics standard](operational-readiness.md#logging-and-diagnostics) · [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+
 ## Review changes and releases
 
 - At design and change review, identify affected controls and risks. Update evidence when a change affects access, data handling, suppliers, deployment, or the ability to detect and recover from incidents.

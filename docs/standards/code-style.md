@@ -23,6 +23,7 @@ When a component processes sensitive data, identify the minimum fields each cons
 - Give each new or changed class, method, and delegate declaration a brief documentation comment in the language's customary form, such as C# XML documentation or Python docstrings. State its purpose and keep public behavior explicit by documenting important caller obligations, side effects, or cancellation behavior. Explain the rationale and invariants of complex code blocks in nearby comments.
 - Give meaningful string, numeric, and other literals descriptive names. Use constants or typed values for stable rules, typed options for values callers set, and the existing configuration system for deployment-specific values. Keep each value and its default in one authoritative place.
 - Handle errors at the layer that has enough context to recover or produce an actionable message.
+- Use the project's structured logger for operational diagnostics. Follow the [logging and diagnostics standard](operational-readiness.md#logging-and-diagnostics) for event fields, severity, and error reporting.
 - Apply the boy scout rule in legacy code you already touch. Make a small, verifiable improvement when practical and check that behavior stays consistent. When cleanup would require substantial effort or broaden the patch, report it as follow-up work.
 - Use the repository formatter and linter when they exist; do not hand-format against generated output.
 

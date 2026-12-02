@@ -23,3 +23,11 @@ Inventory the readers and writers that can coexist during rollout. Check an old 
 - Use consistent resource names, status semantics, pagination, idempotency, and error shapes across neighboring endpoints.
 - Treat retries and duplicate delivery as normal for networked systems; make mutating operations idempotent where the domain permits it.
 - Update contract tests and public documentation whenever request, response, event, or error behavior changes.
+
+## Rate limiting and overload protection
+
+- Apply admission limits before expensive work. Use a policy suited to the operation and the resources it consumes. A token bucket can admit a controlled burst while limiting sustained arrivals. Use concurrency limits for expensive or long-running work, and bound the depth and wait time of any queue. Set limits against measured service and dependency capacity. [ASP.NET Core rate limiting](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit)
+- Define who shares each limit. Use per-client, per-tenant, or per-operation policies where fairness matters, and a service-wide budget where a shared dependency needs protection. Document whether enforcement is per replica or across the service and verify the effective aggregate limit. Keep numeric limits configurable. [Google SRE guidance on handling overload](https://sre.google/sre-book/handling-overload/)
+- For quota rejections, return HTTP `429 Too Many Requests` or gRPC `RESOURCE_EXHAUSTED`. Document when callers may retry, and include HTTP `Retry-After` when a retry time is known. For retry-safe operations, have clients honor server retry guidance and use bounded exponential backoff with jitter to spread retry traffic. [RFC 6585](https://datatracker.ietf.org/doc/html/rfc6585#section-4) · [gRPC status codes](https://grpc.io/docs/guides/status-codes/) · [gRPC retry guidance](https://grpc.io/docs/guides/retry/)
+
+Record capacity targets and alert thresholds in the project runbook. Verify the policy with representative burst and overload tests. [Operational readiness](operational-readiness.md#model-failure-and-recovery) · [Testing standard](testing.md#specify-evidence-for-each-material-risk)

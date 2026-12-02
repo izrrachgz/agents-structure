@@ -23,7 +23,10 @@ Keep environment-specific thresholds and release steps in the deployment contrac
 - For implementation work, read `docs/standards/code-style.md`.
 - For feature design, technology choices, algorithms, data structures,
   concurrency, resource lifetimes, or cancellation, read `docs/standards/design-performance.md`.
-- For changes to durable state, production dependencies or service health, read `docs/standards/operational-readiness.md`.
+- For dependency injection, service lifetimes, or composition changes, read `docs/standards/dependency-injection.md`.
+- For designing or refactoring relational queries, read `docs/standards/database-queries.md`.
+- For relational query performance and index changes, read `docs/standards/database-indexing.md`.
+- For changes to durable state, production dependencies, logging, or service health, read `docs/standards/operational-readiness.md`.
 - For test changes or behavior fixes, read `docs/standards/testing.md`.
 - For changes to a consumer contract (HTTP, events, files, commands, datasets, or shared libraries), read `docs/standards/api-conventions.md`.
 
