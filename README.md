@@ -36,6 +36,11 @@
 | [`$fix-issue`](.agents/skills/fix-issue/SKILL.md) | Reproduce a failure and isolate the cause. Use UB Mode to implement and verify the fix. |
 | [`$review-change`](.agents/skills/review-change/SKILL.md) | Review a diff for correctness, security, regressions, compatibility, and missing coverage. |
 | [`$deploy`](.agents/skills/deploy/SKILL.md) | Prepare and verify a release. Fill in the [deployment contract](.agents/skills/deploy/references/deploy-config.md) with exact destinations, approvals, checks, health signals, and rollback procedures before making environment changes. |
+| [`$database-design-general`](.agents/skills/database-design-general/SKILL.md) | Plan or review schema, query, index, concurrency, and migration changes across database engines. |
+| [`$database-mssql`](.agents/skills/database-mssql/SKILL.md) | Design or review SQL Server and Azure SQL queries, locking, indexes, and DDL. |
+| [`$database-mysql`](.agents/skills/database-mysql/SKILL.md) | Design or review MySQL and MariaDB InnoDB schemas, metadata locks, and online DDL. |
+| [`$database-postgres`](.agents/skills/database-postgres/SKILL.md) | Design or review PostgreSQL queries, lock-aware DDL, MVCC, and partitioning. |
+| [`$database-sqlite`](.agents/skills/database-sqlite/SKILL.md) | Design or review SQLite schemas, WAL and connection settings, and table rebuilds. |
 
 For example, ask Codex to `Use $ub-mode to fix the duplicate import and verify that retrying the same batch preserves the record count.` For a review, ask it to `Use $review-change to review this branch against main and report any behavior regressions.`
 

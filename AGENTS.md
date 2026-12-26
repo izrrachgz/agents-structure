@@ -25,6 +25,7 @@ Keep environment-specific thresholds and release steps in the deployment contrac
   concurrency, resource lifetimes, or cancellation, read `docs/standards/design-performance.md`.
 - For dependency injection, service lifetimes, or composition changes, read `docs/standards/dependency-injection.md`.
 - For designing or refactoring relational queries, read `docs/standards/database-queries.md`.
+- For database design and SQL authoring, use [database-design-general](.agents/skills/database-design-general/SKILL.md) and follow its guide for the target engine.
 - For relational query performance and index changes, read `docs/standards/database-indexing.md`.
 - For changes to durable state, production dependencies, logging, or service health, read `docs/standards/operational-readiness.md`.
 - For test changes or behavior fixes, read `docs/standards/testing.md`.
